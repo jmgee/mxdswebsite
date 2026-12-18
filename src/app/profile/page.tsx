@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { ProfileView } from "./ProfileView";
+import Home from "../page";
 
+/* Older links to /profile show the homepage. */
 export const metadata: Metadata = {
   alternates: {
-    canonical: "/profile",
+    canonical: "/",
   },
 };
 
-export default function ProfilePage() {
-  return <ProfileView />;
-}
+export default Home;

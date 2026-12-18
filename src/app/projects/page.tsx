@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-
-import { ProjectsView } from "./ProjectsView";
+import { WorkGallery } from "@/components/work/WorkGallery";
 
 export const metadata: Metadata = {
-  title: "Projects | M Developments",
-
+  title: "Client work | M Developments",
   description:
-    "A showcase of FiveM servers, websites, and Discord bot projects developed by M Developments.",
-
+    "FiveM servers, websites and Discord bots built for clients by M Developments. Open any project to see it full size.",
   alternates: {
     canonical: "/projects",
   },
 };
 
 export default function ProjectsPage() {
-  return <ProjectsView />;
+  return (
+    <div className="mxds-container" style={{ paddingTop: "clamp(40px, 6vw, 72px)" }}>
+      <WorkGallery titleLevel={1} />
+    </div>
+  );
 }

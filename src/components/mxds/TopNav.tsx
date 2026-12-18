@@ -2,54 +2,44 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { SITE } from "@/lib/site";
 
 const NAV_ITEMS = [
-  { href: "/profile", label: "Profile" },
-  { href: "/projects", label: "Projects" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/contact", label: "Contact" },
+  { href: "/#work", match: "/projects", label: "Work" },
+  { href: "/pricing", match: "/pricing", label: "Pricing" },
 ] as const;
 
 export default function TopNav() {
-  const pathname = usePathname();
-
-  const isActive = (href: string) =>
-    pathname === href ||
-    pathname?.startsWith(`${href}/`) ||
-    (href === "/profile" && pathname === "/");
+  const pathname = usePathname() ?? "/";
+  const isActive = (match: string) => pathname === match || pathname.startsWith(`${match}/`);
+  const onContact = isActive("/contact");
 
   return (
     <header className="mxds-nav">
       <div className="mxds-container mxds-navInner">
-        <Link href="/profile" aria-label={`${SITE.name} home`} className="mxds-brand">
-          <img
-            src={SITE.logoUrl}
-            alt={SITE.name}
-            className="mxds-brandLogo"
-            width={40}
-            height={40}
-            loading="eager"
-            referrerPolicy="no-referrer"
-            draggable={false}
-          />
+        <Link href="/" aria-label="MXDS, home" className="mxds-brand">
+          <span className="mxds-wordmark" aria-hidden="true">
+            MXDS
+          </span>
         </Link>
 
         <nav className="mxds-navLinks" aria-label="Primary">
-          {NAV_ITEMS.map(({ href, label }) => {
-            const active = isActive(href);
-
-            return (
-              <Link
-                key={href}
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={`mxds-navLink${active ? " mxds-navLinkActive" : ""}`}
-              >
-                {label}
-              </Link>
-            );
-          })}
+          {NAV_ITEMS.map(({ href, match, label }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={isActive(match) ? "page" : undefined}
+              className="mxds-navLink"
+            >
+              {label}
+            </Link>
+          ))}
+          <Link
+            href="/contact"
+            aria-current={onContact ? "page" : undefined}
+            className="mxds-btn mxds-btnPrimary mxds-navCta"
+          >
+            Contact
+          </Link>
         </nav>
       </div>
     </header>

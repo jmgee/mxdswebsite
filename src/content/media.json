@@ -1,0 +1,438 @@
+{
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/_DSC9841.jpg": {
+    "width": 12000,
+    "height": 6752,
+    "frame": "photo",
+    "transparent": false,
+    "color": "#181818",
+    "srcset": [
+      [
+        320,
+        "/media/dsc9841-204756-320.webp"
+      ],
+      [
+        640,
+        "/media/dsc9841-204756-640.webp"
+      ],
+      [
+        1024,
+        "/media/dsc9841-204756-1024.webp"
+      ],
+      [
+        1600,
+        "/media/dsc9841-204756-1600.webp"
+      ],
+      [
+        2400,
+        "/media/dsc9841-204756-2400.webp"
+      ],
+      [
+        3200,
+        "/media/dsc9841-204756-3200.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/tzmain.png": {
+    "width": 1230,
+    "height": 1278,
+    "frame": "mark",
+    "transparent": true,
+    "color": "#080808",
+    "srcset": [
+      [
+        320,
+        "/media/tzmain-716a6b-320.webp"
+      ],
+      [
+        640,
+        "/media/tzmain-716a6b-640.webp"
+      ],
+      [
+        1024,
+        "/media/tzmain-716a6b-1024.webp"
+      ],
+      [
+        1230,
+        "/media/tzmain-716a6b-1230.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/hybrid1024.png": {
+    "width": 1024,
+    "height": 1024,
+    "frame": "mark",
+    "transparent": true,
+    "color": "#080808",
+    "srcset": [
+      [
+        320,
+        "/media/hybrid1024-574e1c-320.webp"
+      ],
+      [
+        640,
+        "/media/hybrid1024-574e1c-640.webp"
+      ],
+      [
+        1024,
+        "/media/hybrid1024-574e1c-1024.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/Ohana1024.png": {
+    "width": 1024,
+    "height": 1024,
+    "frame": "mark",
+    "transparent": true,
+    "color": "#080808",
+    "srcset": [
+      [
+        320,
+        "/media/ohana1024-548a1d-320.webp"
+      ],
+      [
+        640,
+        "/media/ohana1024-548a1d-640.webp"
+      ],
+      [
+        1024,
+        "/media/ohana1024-548a1d-1024.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/rivals1024.png": {
+    "width": 1024,
+    "height": 1024,
+    "frame": "mark",
+    "transparent": true,
+    "color": "#080808",
+    "srcset": [
+      [
+        320,
+        "/media/rivals1024-a332ee-320.webp"
+      ],
+      [
+        640,
+        "/media/rivals1024-a332ee-640.webp"
+      ],
+      [
+        1024,
+        "/media/rivals1024-a332ee-1024.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/highdays1024.png": {
+    "width": 1024,
+    "height": 1024,
+    "frame": "mark",
+    "transparent": true,
+    "color": "#080808",
+    "srcset": [
+      [
+        320,
+        "/media/highdays1024-7065dd-320.webp"
+      ],
+      [
+        640,
+        "/media/highdays1024-7065dd-640.webp"
+      ],
+      [
+        1024,
+        "/media/highdays1024-7065dd-1024.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/bini1024.png": {
+    "width": 1024,
+    "height": 1024,
+    "frame": "mark",
+    "transparent": true,
+    "color": "#080808",
+    "srcset": [
+      [
+        320,
+        "/media/bini1024-e72335-320.webp"
+      ],
+      [
+        640,
+        "/media/bini1024-e72335-640.webp"
+      ],
+      [
+        1024,
+        "/media/bini1024-e72335-1024.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/district8.png": {
+    "width": 1024,
+    "height": 1024,
+    "frame": "mark",
+    "transparent": true,
+    "color": "#080808",
+    "srcset": [
+      [
+        320,
+        "/media/district8-5387be-320.webp"
+      ],
+      [
+        640,
+        "/media/district8-5387be-640.webp"
+      ],
+      [
+        1024,
+        "/media/district8-5387be-1024.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/thc.png": {
+    "width": 834,
+    "height": 924,
+    "frame": "mark",
+    "transparent": true,
+    "color": "#080808",
+    "srcset": [
+      [
+        320,
+        "/media/thc-14a334-320.webp"
+      ],
+      [
+        640,
+        "/media/thc-14a334-640.webp"
+      ],
+      [
+        834,
+        "/media/thc-14a334-834.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/ss1024.png": {
+    "width": 1024,
+    "height": 1024,
+    "frame": "mark",
+    "transparent": true,
+    "color": "#080808",
+    "srcset": [
+      [
+        320,
+        "/media/ss1024-17cb50-320.webp"
+      ],
+      [
+        640,
+        "/media/ss1024-17cb50-640.webp"
+      ],
+      [
+        1024,
+        "/media/ss1024-17cb50-1024.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/cavite1024.png": {
+    "width": 1024,
+    "height": 1024,
+    "frame": "photo",
+    "transparent": false,
+    "color": "#483838",
+    "srcset": [
+      [
+        320,
+        "/media/cavite1024-d22571-320.webp"
+      ],
+      [
+        640,
+        "/media/cavite1024-d22571-640.webp"
+      ],
+      [
+        1024,
+        "/media/cavite1024-d22571-1024.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/escolta1024.png": {
+    "width": 1024,
+    "height": 1024,
+    "frame": "mark",
+    "transparent": true,
+    "color": "#080808",
+    "srcset": [
+      [
+        320,
+        "/media/escolta1024-71c3cc-320.webp"
+      ],
+      [
+        640,
+        "/media/escolta1024-71c3cc-640.webp"
+      ],
+      [
+        1024,
+        "/media/escolta1024-71c3cc-1024.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/COH_1024.png": {
+    "width": 1024,
+    "height": 1024,
+    "frame": "mark",
+    "transparent": true,
+    "color": "#080808",
+    "srcset": [
+      [
+        320,
+        "/media/coh-1024-ebd339-320.webp"
+      ],
+      [
+        640,
+        "/media/coh-1024-ebd339-640.webp"
+      ],
+      [
+        1024,
+        "/media/coh-1024-ebd339-1024.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/br1024.png": {
+    "width": 1024,
+    "height": 1024,
+    "frame": "mark",
+    "transparent": true,
+    "color": "#080808",
+    "srcset": [
+      [
+        320,
+        "/media/br1024-9b1f51-320.webp"
+      ],
+      [
+        640,
+        "/media/br1024-9b1f51-640.webp"
+      ],
+      [
+        1024,
+        "/media/br1024-9b1f51-1024.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/autonomy1024.png": {
+    "width": 1024,
+    "height": 1024,
+    "frame": "mark",
+    "transparent": true,
+    "color": "#080808",
+    "srcset": [
+      [
+        320,
+        "/media/autonomy1024-741fb0-320.webp"
+      ],
+      [
+        640,
+        "/media/autonomy1024-741fb0-640.webp"
+      ],
+      [
+        1024,
+        "/media/autonomy1024-741fb0-1024.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/newhorizon1024.png": {
+    "width": 1024,
+    "height": 1024,
+    "frame": "mark",
+    "transparent": true,
+    "color": "#080808",
+    "srcset": [
+      [
+        320,
+        "/media/newhorizon1024-8e17cf-320.webp"
+      ],
+      [
+        640,
+        "/media/newhorizon1024-8e17cf-640.webp"
+      ],
+      [
+        1024,
+        "/media/newhorizon1024-8e17cf-1024.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/HAVEN_1024.png": {
+    "width": 1024,
+    "height": 1024,
+    "frame": "mark",
+    "transparent": true,
+    "color": "#080808",
+    "srcset": [
+      [
+        320,
+        "/media/haven-1024-1dd71b-320.webp"
+      ],
+      [
+        640,
+        "/media/haven-1024-1dd71b-640.webp"
+      ],
+      [
+        1024,
+        "/media/haven-1024-1dd71b-1024.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/mjsty_1024.png": {
+    "width": 1024,
+    "height": 1024,
+    "frame": "mark",
+    "transparent": true,
+    "color": "#080808",
+    "srcset": [
+      [
+        320,
+        "/media/mjsty-1024-4e9dbf-320.webp"
+      ],
+      [
+        640,
+        "/media/mjsty-1024-4e9dbf-640.webp"
+      ],
+      [
+        1024,
+        "/media/mjsty-1024-4e9dbf-1024.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/mdevs1024.png": {
+    "width": 1024,
+    "height": 1024,
+    "frame": "mark",
+    "transparent": true,
+    "color": "#080808",
+    "srcset": [
+      [
+        320,
+        "/media/mdevs1024-fa845a-320.webp"
+      ],
+      [
+        640,
+        "/media/mdevs1024-fa845a-640.webp"
+      ],
+      [
+        1024,
+        "/media/mdevs1024-fa845a-1024.webp"
+      ]
+    ]
+  },
+  "https://r2.fivemanage.com/j8pmvTQ4T0tTaPRfv1JNy/mxds1024.png": {
+    "width": 1024,
+    "height": 1024,
+    "frame": "photo",
+    "transparent": true,
+    "color": "#080808",
+    "srcset": [
+      [
+        320,
+        "/media/mxds1024-7089c0-320.webp"
+      ],
+      [
+        640,
+        "/media/mxds1024-7089c0-640.webp"
+      ],
+      [
+        1024,
+        "/media/mxds1024-7089c0-1024.webp"
+      ]
+    ]
+  }
+}

@@ -1,49 +1,77 @@
 /* =============================================================
-   M Developments — design tokens
+   MXDS: design tokens
+
+   Asphalt and lane paint. The pages stay greyscale so client
+   artwork carries the colour; one paint yellow (from the
+   MDEVELOPMENTS mark) is the wordmark, actions, focus and the
+   lines that mark where you are.
    ============================================================= */
 
 :root {
-  /* Color: a black frame so client logos carry the color. */
-  --bg: #000000;
-  --surface: #121212;
-  --surface-hover: #1b1b1b;
-  --line: #262626;
-  --line-strong: #3d3d3d;
-  --text: #f4f4f1;
-  --text-muted: #a3a39d;
-  --text-quiet: #75756f;
-  --signal: #4ade80;
+  /* Colour */
+  --asphalt: #232528;       /* page */
+  --asphalt-deep: #1a1c1e;  /* preview backdrop */
+  --kerb: #2c2f33;          /* stages, raised surfaces */
+  --kerb-hover: #34383c;
+  --seam: #3b3f44;          /* rules and borders */
+  --seam-strong: #52575d;
+  --paint: #eeeeea;         /* text */
+  --concrete: #a9acaf;      /* secondary text */
+  --concrete-quiet: #8e9297;
+  --lane: #f5b21a;          /* brand yellow */
+  --lane-bright: #ffc53d;
+  --lane-ink: #1c1a14;      /* text on yellow */
 
-  /* Type */
-  --font-sans: var(--font-bricolage, "Bricolage Grotesque"), ui-sans-serif,
-    system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* Older names, still used by the pricing page */
+  --bg: var(--asphalt);
+  --surface: var(--kerb);
+  --surface-hover: var(--kerb-hover);
+  --line: var(--seam);
+  --line-strong: var(--seam-strong);
+  --text: var(--paint);
+  --text-muted: var(--concrete);
+  --text-quiet: var(--concrete-quiet);
+  --signal: var(--lane);
 
-  --fs-small: 0.875rem;    /* 14 */
-  --fs-body: 1rem;         /* 16 */
-  --fs-lead: 1.125rem;     /* 18 */
-  --fs-h3: 1.375rem;       /* 22 */
-  --fs-h2: 1.75rem;        /* 28 */
-  --fs-title: clamp(2.5rem, 1.9rem + 2.4vw, 3.5rem);   /* 40–56 */
-  --fs-display: clamp(3rem, 1.6rem + 5.6vw, 6rem);     /* 48–96 */
+  /* Type: Geist for the interface (400, 500), Bricolage Grotesque for display */
+  --font-ui: var(--font-geist, "Geist"), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Arial, sans-serif;
+  --font-text: var(--font-ui);
+  --font-display: var(--font-bricolage, "Bricolage Grotesque"), var(--font-ui);
 
-  /* Shape */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --fs-meta: 0.8125rem;                                  /* 13 */
+  --fs-small: 0.875rem;                                  /* 14 */
+  --fs-body: 1.0625rem;                                  /* 17 */
+  --fs-lead: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);/* 17–20 */
+  --fs-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);     /* 22–28 */
+  --fs-index: clamp(1.375rem, 1rem + 1.05vw, 2rem);      /* 22–32 */
+  --fs-hero: clamp(1.875rem, 1.3rem + 2.1vw, 3.25rem);   /* 30–52 */
+  --fs-h2: clamp(2.5rem, 1.7rem + 3vw, 4.5rem);          /* 40–72 */
+  --fs-title: var(--fs-h2);
+  --fs-display: clamp(3rem, 1.8rem + 4.6vw, 6rem);       /* 48–96 */
+
+  /* Shape: small radii, like sign panels */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
 
   /* Layout */
-  --container: 1120px;
-  --gutter: 24px;
-  --rail: 220px;
-  --nav-h: 64px;
+  --container: 1280px;
+  --gutter: 32px;
+  --grid-gap: clamp(16px, 2.2vw, 32px);
+  --space-section: clamp(80px, 9vw, 144px);
+  --nav-h: 68px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   color-scheme: dark;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   :root {
-    --gutter: 16px;
-    --nav-h: 56px;
+    --gutter: 20px;
+    --nav-h: 60px;
   }
 }
 
@@ -60,15 +88,30 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+  scrollbar-gutter: stable;
+}
+
+/* Keep the page still behind the project preview. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
+  background: var(--asphalt);
+  color: var(--paint);
+  font-family: var(--font-text);
   font-size: var(--fs-body);
-  line-height: 1.6;
+  line-height: 1.55;
+  /* Only 400 and 500 of Geist load: never fake a bold. */
+  font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -77,6 +120,7 @@ body {
 h1,
 h2,
 h3,
+h4,
 p,
 ul,
 ol,
@@ -102,13 +146,17 @@ textarea {
   color: inherit;
 }
 
+button {
+  cursor: pointer;
+}
+
 ::selection {
-  background: var(--text);
-  color: var(--bg);
+  background: var(--lane);
+  color: var(--lane-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--lane);
   outline-offset: 3px;
 }
 
@@ -122,6 +170,23 @@ textarea {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+.mxds-skip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--lane);
+  color: var(--lane-ink);
+  font-weight: 500;
+  transform: translateY(-200%);
+}
+
+.mxds-skip:focus-visible {
+  transform: none;
 }
 
 /* =============================================================
@@ -138,7 +203,6 @@ textarea {
 
 .mxds-main {
   flex: 1;
-  padding-bottom: 96px;
 }
 
 .mxds-container {
@@ -156,8 +220,8 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
+  background: var(--asphalt);
+  border-bottom: 1px solid var(--seam);
 }
 
 .mxds-navInner {
@@ -165,7 +229,7 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
 }
 
 .mxds-brand {
@@ -175,14 +239,19 @@ textarea {
   height: 100%;
 }
 
-.mxds-brandLogo {
-  display: block;
-  height: 40px;
-  width: auto;
-  max-width: 160px;
-  object-fit: contain;
-  object-position: left center;
-  user-select: none;
+/* The MXDS wordmark: condensed Bricolage at full weight, in lane paint. */
+.mxds-wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 82%;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  color: var(--lane);
+}
+
+.mxds-brand .mxds-wordmark {
+  font-size: 2rem;
+  padding-top: 0.06em;
 }
 
 .mxds-navLinks {
@@ -195,49 +264,45 @@ textarea {
 .mxds-navLink {
   display: inline-flex;
   align-items: center;
-  height: 36px;
-  padding: 0 12px;
+  min-height: 44px;
+  padding: 0 14px;
   border-radius: var(--radius-sm);
-  color: var(--text-muted);
-  font-size: 0.9375rem;
+  color: var(--concrete);
+  font-size: 1rem;
   font-weight: 500;
   white-space: nowrap;
-  transition: color 150ms ease, background-color 150ms ease;
+  transition: color 150ms ease;
 }
 
-.mxds-navLink:hover {
-  color: var(--text);
+.mxds-navLink:hover,
+.mxds-navLink[aria-current="page"] {
+  color: var(--paint);
 }
 
-.mxds-navLinkActive {
-  color: var(--text);
-  background: var(--surface-hover);
+.mxds-navLink[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--lane);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
 }
 
-@media (max-width: 520px) {
-  .mxds-navInner {
-    gap: 12px;
-  }
+.mxds-navCta {
+  margin-left: 8px;
+  min-height: 44px;
+}
 
-  .mxds-brandLogo {
-    height: 34px;
-  }
-
-  .mxds-navLinks {
-    gap: 0;
+@media (max-width: 420px) {
+  .mxds-brand .mxds-wordmark {
+    font-size: 1.75rem;
   }
 
   .mxds-navLink {
-    height: 32px;
-    padding: 0 9px;
-    font-size: 0.875rem;
+    padding: 0 10px;
   }
-}
 
-@media (max-width: 370px) {
-  .mxds-navLink {
-    padding: 0 7px;
-    font-size: 0.8125rem;
+  .mxds-navCta {
+    margin-left: 4px;
+    padding: 0 14px;
   }
 }
 
@@ -246,7 +311,7 @@ textarea {
    ------------------------------------------------------------- */
 
 .mxds-footer {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--seam);
 }
 
 .mxds-footerInner {
@@ -256,17 +321,29 @@ textarea {
   justify-content: space-between;
   gap: 8px 24px;
   padding-block: 28px;
-  color: var(--text-quiet);
+  color: var(--concrete-quiet);
   font-size: var(--fs-small);
 }
 
+.mxds-footerLogo {
+  display: block;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.mxds-footerInner > span {
+  flex: 1;
+  min-width: 16ch;
+}
+
 .mxds-footerInner a {
-  color: var(--text-muted);
+  color: var(--concrete);
   transition: color 150ms ease;
 }
 
 .mxds-footerInner a:hover {
-  color: var(--text);
+  color: var(--paint);
 }
 
 /* =============================================================
@@ -276,63 +353,33 @@ textarea {
 /* Page header used by inner pages */
 
 .mxds-pageHead {
-  padding-block: 80px 48px;
+  padding-block: 72px 40px;
 }
 
 .mxds-pageTitle {
+  font-family: var(--font-display);
   font-size: var(--fs-title);
-  font-weight: 600;
-  line-height: 1.05;
+  font-weight: 700;
+  line-height: 0.92;
   letter-spacing: -0.03em;
 }
 
 .mxds-pageLead {
   max-width: 60ch;
   margin-top: 16px;
-  color: var(--text-muted);
+  color: var(--concrete);
   font-size: var(--fs-lead);
-  line-height: 1.6;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .mxds-pageHead {
-    padding-block: 48px 32px;
+    padding-block: 44px 28px;
   }
 
   .mxds-pageLead {
     font-size: var(--fs-body);
-  }
-}
-
-/* Section with a label column on the left */
-
-.mxds-section {
-  display: grid;
-  grid-template-columns: var(--rail) minmax(0, 1fr);
-  gap: 24px 48px;
-  padding-block: 48px;
-  border-top: 1px solid var(--line);
-}
-
-.mxds-sectionLabel {
-  align-self: start;
-  display: grid;
-  gap: 8px;
-}
-
-.mxds-sectionTitle {
-  font-size: var(--fs-lead);
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-
-@media (max-width: 860px) {
-  .mxds-section {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding-block: 36px;
   }
 }
 
@@ -343,55 +390,54 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
+  min-height: 48px;
   padding: 0 20px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease,
-    color 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
 .mxds-btnPrimary {
-  background: var(--text);
-  color: var(--bg);
+  background: var(--lane);
+  color: var(--lane-ink);
 }
 
 .mxds-btnPrimary:hover {
-  background: #d8d8d3;
+  background: var(--lane-bright);
 }
 
 .mxds-btnGhost {
   background: transparent;
-  border-color: var(--line-strong);
-  color: var(--text);
+  border-color: var(--seam-strong);
+  color: var(--paint);
 }
 
 .mxds-btnGhost:hover {
-  background: var(--surface);
-  border-color: var(--text-quiet);
+  background: var(--kerb);
+  border-color: var(--concrete-quiet);
 }
 
 /* Inline text link */
 
 .mxds-link {
-  color: var(--text);
+  color: var(--paint);
   text-decoration: underline;
-  text-decoration-color: var(--line-strong);
+  text-decoration-color: var(--seam-strong);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition: text-decoration-color 150ms ease;
 }
 
 .mxds-link:hover {
-  text-decoration-color: var(--text);
+  text-decoration-color: var(--lane);
 }
 
-/* Filter / tab pills */
+/* Tabs (pricing) */
 
 .mxds-pills {
   display: flex;
@@ -404,48 +450,39 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border: 1px solid var(--seam-strong);
+  border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--text-muted);
-  font-size: 0.9375rem;
+  color: var(--concrete);
+  font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
-  transition: color 150ms ease, border-color 150ms ease,
-    background-color 150ms ease;
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
 }
 
 .mxds-pill:hover {
-  color: var(--text);
-  border-color: var(--text-quiet);
+  color: var(--paint);
+  border-color: var(--concrete-quiet);
 }
 
 .mxds-pill[aria-pressed="true"],
 .mxds-pill[aria-selected="true"] {
-  background: var(--text);
-  border-color: var(--text);
-  color: var(--bg);
+  background: var(--paint);
+  border-color: var(--paint);
+  color: var(--asphalt);
 }
 
-.mxds-pillCount {
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-  opacity: 0.6;
-}
-
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .mxds-pills {
     gap: 6px;
     margin-top: 24px;
   }
 
   .mxds-pill {
-    gap: 6px;
-    min-height: 38px;
     padding: 0 12px;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 }
 
@@ -455,8 +492,8 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--text-muted);
-  font-size: var(--fs-small);
+  color: var(--concrete);
+  font-size: 0.9375rem;
   font-weight: 500;
 }
 
@@ -465,8 +502,28 @@ textarea {
   height: 8px;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: var(--signal);
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18);
+  background: var(--lane);
+}
+
+/* =============================================================
+   Opening a project: the gallery image morphs into the preview
+   (View Transitions; browsers without them get the dialog's fade).
+   ============================================================= */
+
+::view-transition-group(work-art) {
+  animation-duration: 340ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(work-art),
+::view-transition-new(work-art) {
+  height: 100%;
+  object-fit: cover;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
 }
 
 /* =============================================================
@@ -474,11 +531,18 @@ textarea {
    ============================================================= */
 
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

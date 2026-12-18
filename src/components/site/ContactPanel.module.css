@@ -1,0 +1,151 @@
+/* The one loud surface on the site: a lane-yellow sign panel. */
+
+.panel {
+  padding: clamp(28px, 5vw, 64px);
+  border-radius: var(--radius-lg);
+  background: var(--lane);
+  color: var(--lane-ink);
+}
+
+.panel :focus-visible {
+  outline-color: var(--lane-ink);
+}
+
+.panel ::selection {
+  background: var(--lane-ink);
+  color: var(--lane);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.portrait {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--lane-ink);
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.status {
+  font-weight: 500;
+}
+
+.title {
+  margin-top: 28px;
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+}
+
+.text {
+  max-width: 52ch;
+  margin-top: 20px;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.email {
+  display: inline-block;
+  margin-top: 36px;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.1rem + 2.8vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+
+.email:hover {
+  text-decoration-thickness: 5px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btnInk {
+  background: var(--lane-ink);
+  color: var(--lane);
+}
+
+.btnInk:hover {
+  background: #000;
+}
+
+.btnOutline {
+  border-color: rgb(28 26 20 / 0.55);
+  background: transparent;
+  color: var(--lane-ink);
+}
+
+.btnOutline:hover {
+  background: rgb(28 26 20 / 0.08);
+  border-color: var(--lane-ink);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, max-content));
+  gap: 16px 56px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 2px solid rgb(28 26 20 / 0.25);
+}
+
+.details div {
+  display: grid;
+  gap: 2px;
+}
+
+.details dt {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.details dd {
+  font-weight: 500;
+}
+
+.detailLink {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.detailLink:hover {
+  text-decoration-thickness: 3px;
+}
+
+@media (max-width: 720px) {
+  .title {
+    margin-top: 22px;
+  }
+
+  .text {
+    font-size: var(--fs-body);
+  }
+
+  .actions > * {
+    flex: 1 1 160px;
+  }
+
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 36px;
+  }
+}
