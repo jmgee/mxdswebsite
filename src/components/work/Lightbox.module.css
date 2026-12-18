@@ -1,0 +1,481 @@
+/* =============================================================
+   Project preview
+
+   Desktop:  [ counter ............................ close ]
+             [ stage                     ][ details      ]
+             [ prev   backdrop  zoom  next ][              ]
+
+   Mobile:   counter + close / stage / details (scrolls) /
+             prev + tools + next, always on screen.
+   ============================================================= */
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--asphalt-deep);
+  color: var(--paint);
+}
+
+/* The dialog only takes focus as a fallback; it fills the screen, so no ring. */
+.dialog:focus,
+.dialog:focus-visible {
+  outline: none;
+}
+
+.dialog::backdrop {
+  background: rgb(18 19 21 / 0.9);
+}
+
+.dialog[open] {
+  animation: open 220ms var(--ease-out);
+}
+
+/* During the gallery's morph the image flies in instead; no extra fade. */
+:global(html[data-morph]) .dialog[open] {
+  animation: none;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+.layout {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "top top"
+    "stage info"
+    "controls info";
+}
+
+/* -------------------------------------------------------------
+   Top bar
+   ------------------------------------------------------------- */
+
+.top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 12px 8px 24px;
+  border-bottom: 1px solid var(--seam);
+}
+
+.counter {
+  color: var(--concrete);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* -------------------------------------------------------------
+   Stage
+   ------------------------------------------------------------- */
+
+.stage {
+  grid-area: stage;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: clamp(16px, 3vw, 40px);
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 200ms ease;
+}
+
+.stage[data-backdrop="light"] {
+  background-color: #e4e4e0;
+}
+
+.stage[data-backdrop="grid"] {
+  background: repeating-conic-gradient(#c8c8c4 0 25%, #efefeb 0 50%) 50% / 24px 24px;
+}
+
+.image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  -webkit-user-drag: none;
+}
+
+.image[data-ready] {
+  opacity: 1;
+}
+
+:global(html[data-morph]) .image {
+  view-transition-name: work-art;
+  opacity: 1;
+}
+
+.stage[data-can-zoom] .image {
+  cursor: zoom-in;
+}
+
+/* Zoomed: full-size image in a scrollable, draggable view. */
+.stage[data-zoomed] {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y;
+  cursor: grab;
+}
+
+.stage[data-zoomed]:active {
+  cursor: grabbing;
+}
+
+.stage[data-zoomed] .image {
+  flex: none;
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  height: auto;
+  cursor: zoom-out;
+}
+
+/* Long page captures: fit to width and scroll down the page. */
+.layout[data-frame="page"] .stage:not([data-zoomed]) {
+  display: block;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.layout[data-frame="page"] .stage:not([data-zoomed]) .image {
+  width: 100%;
+  max-height: none;
+  margin-inline: auto;
+}
+
+.hint {
+  position: sticky;
+  bottom: 0;
+  width: fit-content;
+  margin: 16px auto 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: rgb(26 28 30 / 0.9);
+  color: var(--paint);
+  font-size: var(--fs-small);
+  pointer-events: none;
+}
+
+.notice {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  max-width: 32ch;
+  color: var(--concrete);
+  text-align: center;
+}
+
+.noticeName {
+  color: var(--paint);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+}
+
+/* -------------------------------------------------------------
+   Controls
+   ------------------------------------------------------------- */
+
+.controls {
+  grid-area: controls;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--seam);
+  background: var(--asphalt-deep);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navButton,
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: var(--radius-sm);
+  color: var(--paint);
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.navButton {
+  padding: 0 18px 0 14px;
+  border: 1px solid var(--seam-strong);
+  background: transparent;
+}
+
+.navButton:last-child {
+  padding: 0 14px 0 18px;
+}
+
+.iconButton {
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+.navButton:hover,
+.iconButton:hover {
+  background: var(--kerb);
+}
+
+.iconButton[aria-pressed="true"] {
+  background: var(--paint);
+  color: var(--asphalt);
+}
+
+.backdrops {
+  display: flex;
+  align-items: center;
+}
+
+/* 44px tap target around a 24px swatch */
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.swatch::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--seam-strong);
+  box-shadow: 0 0 0 2px var(--asphalt-deep);
+}
+
+.swatch[data-value="dark"]::before {
+  background: var(--asphalt-deep);
+}
+
+.swatch[data-value="light"]::before {
+  background: #e4e4e0;
+}
+
+.swatch[data-value="grid"]::before {
+  background: repeating-conic-gradient(#c8c8c4 0 25%, #efefeb 0 50%) 50% / 8px 8px;
+}
+
+.swatch[aria-pressed="true"]::before {
+  box-shadow: 0 0 0 2px var(--asphalt-deep), 0 0 0 4px var(--lane);
+}
+
+/* -------------------------------------------------------------
+   Details
+   ------------------------------------------------------------- */
+
+.info {
+  grid-area: info;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 32px 32px 40px;
+  border-left: 1px solid var(--seam);
+  background: var(--asphalt);
+}
+
+.meta {
+  color: var(--concrete);
+  font-size: 0.9375rem;
+}
+
+.title {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.text {
+  margin-top: 6px;
+  color: var(--concrete);
+  text-wrap: pretty;
+}
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.thumb {
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--seam);
+  border-radius: var(--radius-sm);
+  background: var(--kerb);
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb[data-frame="mark"] img {
+  padding: 8px;
+  object-fit: contain;
+}
+
+.thumb[aria-current="true"] {
+  outline: 2px solid var(--lane);
+  outline-offset: 2px;
+}
+
+.subhead {
+  margin-top: 26px;
+  color: var(--paint);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* Lane-paint dashes as bullets */
+.features {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.features li {
+  display: flex;
+  gap: 12px;
+}
+
+.features li::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 3px;
+  margin-top: 0.72em;
+  background: var(--lane);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.cta {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--seam);
+  color: var(--concrete);
+}
+
+/* -------------------------------------------------------------
+   Small screens
+   ------------------------------------------------------------- */
+
+@media (max-width: 959px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "top"
+      "stage"
+      "info"
+      "controls";
+  }
+
+  .top {
+    padding-left: 20px;
+  }
+
+  .info {
+    max-height: 36dvh;
+    padding: 20px 20px 24px;
+    border-left: 0;
+    border-top: 1px solid var(--seam);
+  }
+
+  .title {
+    font-size: 2.25rem;
+  }
+
+  .controls {
+    padding: 10px 12px max(10px, env(safe-area-inset-bottom));
+  }
+
+  .tools {
+    gap: 4px;
+  }
+}
+
+@media (max-width: 420px) {
+  .navButton,
+  .navButton:last-child {
+    padding: 0 12px;
+  }
+
+  .navLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+/* Very short screens (phones in landscape): give the image the room. */
+@media (max-width: 959px) and (max-height: 520px) {
+  .info {
+    display: none;
+  }
+}
