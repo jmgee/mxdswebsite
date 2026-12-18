@@ -129,7 +129,8 @@
 .panel[data-active] .reveal,
 .fold[data-open] .reveal {
   animation: rise 200ms var(--ease-out) both;
-  animation-delay: calc(60ms + var(--i, 0) * 20ms);
+  /* Longest group: 40 + 7 × 20 + 200 = 380ms. */
+  animation-delay: calc(40ms + var(--i, 0) * 20ms);
 }
 
 @keyframes rise {
@@ -170,6 +171,8 @@
   column-gap: 14px;
   row-gap: 2px;
   align-items: center;
+  /* Rows in a line differ in height; keep every name on the same line. */
+  align-content: start;
   padding: 18px 0;
   border-top: 1px solid var(--seam);
 }
@@ -191,7 +194,7 @@
   letter-spacing: -0.015em;
 }
 
-.item:not(:has(.itemLink)) .icon {
+.item:not(:has(.itemLink, .itemDetail)) .icon {
   grid-row: auto;
   align-self: center;
 }
@@ -210,6 +213,26 @@
 .itemLink:hover {
   color: var(--paint);
   text-decoration-color: var(--lane);
+}
+
+.itemDetail {
+  grid-column: 2;
+  color: var(--concrete);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+.pricing {
+  margin-top: 20px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.pricing a {
+  /* A 44px tap area without moving the text. */
+  display: inline-block;
+  padding-block: 11px;
+  margin-block: -11px;
 }
 
 .capabilities {

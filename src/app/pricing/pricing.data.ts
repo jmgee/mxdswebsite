@@ -210,7 +210,7 @@ export const ALL_PLANS: Record<
       setupLabel:
         "Starting at",
       setupPrice:
-        "5,000",
+        "₱5,000",
       monthlyPrice:
         "₱3,000 /15 days support",
       features: [

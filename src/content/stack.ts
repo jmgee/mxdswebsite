@@ -1,9 +1,10 @@
 /* =============================================================
    Tech stack: where each technology is used.
 
-   Only list what is documented. `project` is the slug of a client
-   project in projects.ts that shows the technology in use (from its
-   features); it becomes a link that opens that project.
+   Only list what is documented in the project features or on the
+   pricing page. `project` is the slug of a client project in
+   projects.ts that shows the technology in use; it becomes a link
+   that opens that project. `pricing` names the tab on /pricing.
    ============================================================= */
 
 export type StackIconName =
@@ -26,6 +27,8 @@ export type StackItem = {
   icon: StackIconName;
   /** Slug of a client project that shows this in use. */
   project?: string;
+  /** A short documented detail, shown when there is no project link. */
+  detail?: string;
 };
 
 export type StackGroup = {
@@ -38,6 +41,8 @@ export type StackGroup = {
   capabilities?: string[];
   /** Client projects in this area. */
   projects?: string[];
+  /** The matching tab on the pricing page. */
+  pricing: "web" | "fivem" | "discord";
 };
 
 export const STACK: StackGroup[] = [
@@ -54,6 +59,7 @@ export const STACK: StackGroup[] = [
       { name: "Next.js", icon: "nextjs" },
     ],
     projects: ["toughzone-ph"],
+    pricing: "web",
   },
   {
     id: "fivem",
@@ -66,15 +72,18 @@ export const STACK: StackGroup[] = [
       { name: "ESX", icon: "esx", project: "haven-city" },
     ],
     capabilities: ["Server management", "Optimization", "Debugging"],
+    pricing: "fivem",
   },
   {
     id: "discord",
     label: "Discord bots",
     use: "Custom Discord bots connected to databases and external APIs.",
     items: [
-      { name: "Bot development", icon: "discord" },
-      { name: "Database integration", icon: "database" },
-      { name: "API integration", icon: "api" },
+      { name: "Discord", icon: "discord", detail: "Slash commands, buttons, menus and modals" },
+      { name: "Databases", icon: "database", detail: "SQL, NoSQL and cloud" },
+      { name: "API integration", icon: "api", detail: "External APIs and services" },
     ],
+    capabilities: ["Moderation", "Tickets", "Automation", "Logging"],
+    pricing: "discord",
   },
 ];

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent } from "react";
+import Link from "next/link";
 import { STACK, type StackGroup } from "@/content/stack";
 import { projectBySlug } from "@/lib/work";
 import { StackIcon } from "./StackIcons";
@@ -19,6 +20,12 @@ import styles from "./TechStack.module.css";
  */
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
+
+const PRICING_LINKS: Record<StackGroup["pricing"], string> = {
+  web: "Website plans and prices",
+  fivem: "FiveM plans and prices",
+  discord: "Discord bot plans and prices",
+};
 
 export function TechStack() {
   const [active, setActive] = useState(0);
@@ -177,7 +184,7 @@ function GroupBody({ group }: { group: StackGroup }) {
             <li key={item.name} className={`${styles.item} ${styles.reveal}`} style={order(step++)}>
               <StackIcon name={item.icon} className={styles.icon} />
               <span className={styles.itemName}>{item.name}</span>
-              {project && (
+              {project ? (
                 <a
                   href={`#${project.anchor}`}
                   data-project={project.slug}
@@ -185,6 +192,8 @@ function GroupBody({ group }: { group: StackGroup }) {
                 >
                   Used in {project.name}
                 </a>
+              ) : (
+                item.detail && <span className={styles.itemDetail}>{item.detail}</span>
               )}
             </li>
           );
@@ -201,6 +210,12 @@ function GroupBody({ group }: { group: StackGroup }) {
           </ul>
         </div>
       )}
+
+      <p className={`${styles.pricing} ${styles.reveal}`} style={order(step++)}>
+        <Link href={`/pricing#${group.pricing}`} className="mxds-link">
+          {PRICING_LINKS[group.pricing]}
+        </Link>
+      </p>
     </div>
   );
 }

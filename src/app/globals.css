@@ -342,6 +342,13 @@ button {
   transition: color 150ms ease;
 }
 
+.mxds-footerInner a[href^="mailto:"] {
+  /* A 44px tap area without moving the text. */
+  display: inline-block;
+  padding-block: 11px;
+  margin-block: -11px;
+}
+
 .mxds-footerInner a:hover {
   color: var(--paint);
 }

@@ -1,7 +1,94 @@
-/* Short fade when the category changes, so the switch reads as a response. */
+/* =============================================================
+   Pricing: built to be scanned. Every plan is one row with the
+   same three columns (what it is, what it costs, what's in it),
+   so prices line up and can be compared down the page.
+   ============================================================= */
+
+.head {
+  padding-block: clamp(44px, 6vw, 80px) 0;
+}
+
+/* -------------------------------------------------------------
+   Service tabs
+   ------------------------------------------------------------- */
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: clamp(32px, 4vw, 48px);
+  border-bottom: 1px solid var(--seam);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 56px;
+  padding: 14px 18px 0;
+  border: 0;
+  background: none;
+  color: var(--concrete);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.tab:first-child {
+  padding-left: 0;
+}
+
+.tab:hover,
+.tab[aria-selected="true"] {
+  color: var(--paint);
+}
+
+/* The lane line under the open service. */
+.tab::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: -1px;
+  height: 3px;
+  background: var(--lane);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms var(--ease-out);
+}
+
+.tab:first-child::after {
+  left: 0;
+}
+
+.tab[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+.tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.count {
+  color: var(--concrete-quiet);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* -------------------------------------------------------------
+   Plans
+   ------------------------------------------------------------- */
+
 .panel {
-  border-bottom: 1px solid var(--line);
-  animation: swap 220ms ease-out;
+  animation: swap 220ms var(--ease-out);
 }
 
 @keyframes swap {
@@ -10,78 +97,107 @@
   }
 }
 
-/* -------------------------------------------------------------
-   Plan row: name | price | what's included
-   ------------------------------------------------------------- */
+.group + .group {
+  margin-top: clamp(16px, 2vw, 24px);
+}
+
+.groupLabel {
+  padding-block: 28px 4px;
+  color: var(--paint);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
 
 .plan {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.75fr) minmax(0, 1.4fr);
-  gap: 24px 40px;
-  padding-block: 40px;
-  border-top: 1px solid var(--line);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 1.35fr);
+  gap: 24px clamp(24px, 4vw, 56px);
+  padding-block: 36px;
+  border-bottom: 1px solid var(--seam);
 }
 
 .planHead {
   min-width: 0;
 }
 
-.nameRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-}
-
 .planName {
+  font-family: var(--font-display);
   font-size: var(--fs-h3);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  height: 24px;
+  height: 26px;
+  margin-top: 12px;
   padding: 0 10px;
-  border-radius: 999px;
-  background: var(--text);
-  color: var(--bg);
-  font-size: 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--lane);
+  color: var(--lane-ink);
+  font-size: var(--fs-meta);
   font-weight: 500;
-  white-space: nowrap;
 }
 
 .subtitle {
-  max-width: 38ch;
-  margin-top: 10px;
-  color: var(--text-muted);
-  line-height: 1.6;
+  max-width: 36ch;
+  margin-top: 12px;
+  color: var(--concrete);
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
+/* What it costs: the column the eye runs down. */
 .price {
-  display: grid;
-  align-content: start;
-  gap: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
 }
 
 .priceLabel {
-  color: var(--text-quiet);
+  color: var(--concrete-quiet);
   font-size: var(--fs-small);
 }
 
-.priceValue {
-  font-size: 2.25rem;
-  font-weight: 500;
+.amount {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.8rem + 1.2vw, 3rem);
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
 }
 
-.priceTerm {
-  color: var(--text-muted);
+.plan[data-popular] .amount {
+  color: var(--lane);
+}
+
+.term {
+  color: var(--concrete);
   font-size: 0.9375rem;
+}
+
+.ask {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  color: var(--paint);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--seam-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms ease;
+}
+
+.ask:hover {
+  text-decoration-color: var(--lane);
 }
 
 .details {
@@ -93,75 +209,49 @@
   gap: 10px;
   padding: 0;
   list-style: none;
-}
-
-.feature {
-  display: grid;
-  grid-template-columns: 16px minmax(0, 1fr);
-  gap: 12px;
   line-height: 1.5;
 }
 
-.check {
-  margin-top: 4px;
-  color: var(--text-quiet);
+.features li {
+  display: flex;
+  gap: 12px;
+}
+
+.features li::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 3px;
+  margin-top: 0.72em;
+  background: var(--lane);
 }
 
 .note {
-  max-width: 60ch;
+  /* Lines stop at 62ch; the rule above runs the full column. */
+  padding-right: max(0px, 100% - 62ch);
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px dashed var(--line-strong);
-  color: var(--text-quiet);
+  border-top: 1px dashed var(--seam-strong);
+  color: var(--concrete-quiet);
   font-size: var(--fs-small);
   line-height: 1.6;
 }
 
 /* -------------------------------------------------------------
-   Empty state
+   Contact
    ------------------------------------------------------------- */
 
-.empty {
-  padding-block: 40px;
-  border-top: 1px solid var(--line);
-}
-
-/* -------------------------------------------------------------
-   Closing call to action
-   ------------------------------------------------------------- */
-
-.cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 64px;
-  padding: 32px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-}
-
-.ctaTitle {
-  font-size: var(--fs-h3);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-}
-
-.ctaText {
-  margin-top: 6px;
-  color: var(--text-muted);
+.contact {
+  padding-block: clamp(56px, 7vw, 104px);
 }
 
 /* -------------------------------------------------------------
    Responsive
    ------------------------------------------------------------- */
 
-@media (max-width: 960px) {
+@media (max-width: 1023px) {
   .plan {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
   }
 
   .details {
@@ -170,22 +260,34 @@
 }
 
 @media (max-width: 640px) {
+  .tab {
+    padding-inline: 12px;
+    font-size: 1.125rem;
+  }
+
+  .tab::after {
+    left: 12px;
+    right: 12px;
+  }
+
+  .tab:first-child::after {
+    left: 0;
+  }
+
   .plan {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
-    padding-block: 32px;
+    padding-block: 28px;
   }
 
-  .priceValue {
-    font-size: 2rem;
+  .ask {
+    margin-top: 4px;
   }
+}
 
-  .cta {
-    margin-top: 48px;
-    padding: 24px 20px;
-  }
-
-  .cta > a {
-    width: 100%;
+/* Room for all three names on the narrowest phones. */
+@media (max-width: 400px) {
+  .count {
+    display: none;
   }
 }
