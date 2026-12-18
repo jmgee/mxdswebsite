@@ -7,6 +7,9 @@ import { getMedia } from "@/lib/media";
 import styles from "./ContactPanel.module.css";
 
 const EMAIL = SITE.email;
+const AT = EMAIL.indexOf("@");
+const EMAIL_NAME = EMAIL.slice(0, AT);
+const EMAIL_DOMAIN = EMAIL.slice(AT);
 
 const MAILTO_URL = `mailto:${EMAIL}?subject=${encodeURIComponent(
   "Project inquiry",
@@ -17,9 +20,11 @@ const portrait = getMedia(SITE.portraitUrl, "photo");
 type Props = {
   /** 1 when the panel is the page's main content (/contact), 2 on the homepage. */
   titleLevel?: 1 | 2;
+  /** Hide the link to the pricing page (on the pricing page itself). */
+  showRates?: boolean;
 };
 
-export function ContactPanel({ titleLevel = 2 }: Props) {
+export function ContactPanel({ titleLevel = 2, showRates = true }: Props) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const Title = titleLevel === 1 ? "h1" : "h2";
@@ -65,7 +70,10 @@ export function ContactPanel({ titleLevel = 2 }: Props) {
       </p>
 
       <a href={MAILTO_URL} className={styles.email}>
-        {EMAIL}
+        {/* If the address has to wrap, it breaks before the @. */}
+        {EMAIL_NAME}
+        <wbr />
+        {EMAIL_DOMAIN}
       </a>
 
       <div className={styles.actions}>
@@ -91,14 +99,16 @@ export function ContactPanel({ titleLevel = 2 }: Props) {
           <dt>Services</dt>
           <dd>FiveM servers, websites, Discord bots</dd>
         </div>
-        <div>
-          <dt>Rates</dt>
-          <dd>
-            <Link href="/pricing" className={styles.detailLink}>
-              Plans and starting prices
-            </Link>
-          </dd>
-        </div>
+        {showRates && (
+          <div>
+            <dt>Rates</dt>
+            <dd>
+              <Link href="/pricing" className={styles.detailLink}>
+                Plans and starting prices
+              </Link>
+            </dd>
+          </div>
+        )}
       </dl>
     </section>
   );

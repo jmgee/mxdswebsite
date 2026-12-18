@@ -1,0 +1,71 @@
+.page {
+  padding-block: clamp(40px, 6vw, 80px) clamp(64px, 8vw, 120px);
+}
+
+/* The wordmark treatment, at a size that leaves the links in view. */
+.code {
+  margin-bottom: clamp(20px, 3vw, 32px);
+  font-size: clamp(6rem, 4rem + 9vw, 13rem);
+}
+
+.routes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(40px, 5vw, 64px);
+  padding: 0;
+  border-top: 1px solid var(--seam);
+  list-style: none;
+}
+
+.route {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  min-height: 100%;
+  padding: 24px 24px 24px 0;
+}
+
+/* Lane line along the top edge, like the archive index. */
+.route::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 24px;
+  height: 3px;
+  background: var(--lane);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms var(--ease-out);
+}
+
+.route:hover::before,
+.route:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.text {
+  color: var(--concrete);
+}
+
+@media (max-width: 720px) {
+  .routes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .route {
+    padding-block: 20px;
+    border-bottom: 1px solid var(--seam);
+  }
+
+  .route::before {
+    right: 0;
+  }
+}

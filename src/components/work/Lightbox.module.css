@@ -418,6 +418,13 @@
   color: var(--concrete);
 }
 
+/* A 44px tap area without moving the text. */
+.cta a {
+  display: inline-block;
+  padding-block: 11px;
+  margin-block: -11px;
+}
+
 /* -------------------------------------------------------------
    Small screens
    ------------------------------------------------------------- */
